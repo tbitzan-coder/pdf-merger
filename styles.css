@@ -20,9 +20,16 @@ h2 { font-size: 1.05rem; margin: 0 0 14px; }
 .plus { color: #344b70; font-size: 1.6rem; line-height: 1.1; }
 .picker strong { font-size: .94rem; }
 .picker small, .hint { color: #758096; font-size: .78rem; }
-.file-list { list-style: none; padding: 0; margin: 12px 0 0; }
-.file-row { display: flex; align-items: center; gap: 9px; border-bottom: 1px solid #edf0f4; padding: 10px 0; min-width: 0; }
+.list-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.hint { margin: 0; line-height: 1.4; }
+.text-button { border: 0; background: transparent; color: #b53c43; font: inherit; font-size: .8rem; font-weight: 700; white-space: nowrap; padding: 7px 0 7px 8px; }
+.text-button:disabled { opacity: .35; }
+.file-list { list-style: none; padding: 0; margin: 5px 0 0; }
+.file-row { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #edf0f4; padding: 10px 0; min-width: 0; }
 .file-row:last-child { border-bottom: 0; }
+.file-row.is-dragging { opacity: .48; }
+.drag-handle { border: 0; background: transparent; color: #8992a2; font-size: 1.35rem; line-height: 1; padding: 5px 2px; width: 25px; flex: 0 0 25px; cursor: grab; touch-action: none; }
+.drag-handle:active { cursor: grabbing; }
 .pdf-icon { width: 34px; height: 38px; border-radius: 7px; display: grid; place-items: center; background: #fff0f0; color: #d94349; font-size: .65rem; font-weight: 850; flex: 0 0 auto; }
 .file-info { min-width: 0; flex: 1; }
 .file-name { overflow-wrap: anywhere; font-size: .86rem; font-weight: 600; }
@@ -32,7 +39,12 @@ h2 { font-size: 1.05rem; margin: 0 0 14px; }
 .actions button:disabled { opacity: .3; }
 .remove { color: #b53c43 !important; }
 .empty { text-align: center; color: #8a93a3; padding: 18px 0 6px; font-size: .86rem; }
-.hint { margin: 12px 0 0; }
+.options summary { cursor: pointer; font-size: 1rem; font-weight: 700; list-style-position: inside; }
+.check-option { display: flex; align-items: flex-start; gap: 11px; margin-top: 16px; cursor: pointer; }
+.check-option input { width: 19px; height: 19px; margin: 2px 0 0; accent-color: #263b5b; flex: 0 0 auto; }
+.check-option span { display: flex; flex-direction: column; gap: 3px; }
+.check-option strong { font-size: .87rem; line-height: 1.35; }
+.check-option small { color: #758096; font-size: .76rem; line-height: 1.4; }
 .output label { display: block; font-size: .88rem; font-weight: 650; margin-bottom: 8px; }
 .filename { display: flex; align-items: center; border: 1px solid #dce1e8; border-radius: 11px; padding: 0 12px; }
 .filename input { min-width: 0; flex: 1; border: 0; outline: 0; padding: 12px 0; font: inherit; background: transparent; color: inherit; }
@@ -51,6 +63,15 @@ footer { text-align: center; color: #8790a0; font-size: .74rem; line-height: 1.5
  .file-row { border-color: #2a3546; }
  .actions button, .filename { background: #192333; border-color: #39465a; color: #e9edf5; }
  .filename input { color: #e9edf5; }
- .empty, .picker small, .hint, #status, footer, #file-count { color: #9aa6b8; }
+ .empty, .picker small, .hint, #status, footer, #file-count, .check-option small { color: #9aa6b8; }
  .pdf-icon { background: #3a2228; color: #ff858a; }
+ .drag-handle { color: #aab5c5; }
+ .text-button { color: #ff858a; }
+}
+@media (max-width: 390px) {
+ .panel { padding: 15px; }
+ .list-toolbar { align-items: flex-start; }
+ .hint { max-width: 65%; }
+ .actions { gap: 3px; }
+ .actions button { width: 29px; height: 31px; }
 }

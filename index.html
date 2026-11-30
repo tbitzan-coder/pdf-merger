@@ -25,14 +25,32 @@
     </section>
 
     <section class="panel">
-      <div class="section-head"><h2>Your documents</h2><span id="file-count">0 files</span></div>
+      <div class="section-head">
+        <h2>Your documents</h2>
+        <span id="file-count">0 files</span>
+      </div>
       <label class="picker" for="file-input"><span class="plus">＋</span><strong>Add PDF files</strong><small>Select multiple documents at once</small></label>
       <input id="file-input" type="file" accept="application/pdf,.pdf" multiple>
+      <div class="list-toolbar">
+        <p class="hint">Drag the handle to change the order. The arrows are available as an alternative.</p>
+        <button id="clear-button" class="text-button" type="button" disabled>Clear selection</button>
+      </div>
       <ul id="file-list" class="file-list">
         <li class="empty">No PDFs selected yet.</li>
       </ul>
-      <p class="hint">Use the arrows to arrange the order of the merged document.</p>
     </section>
+
+    <details class="panel options" open>
+      <summary>Options</summary>
+      <label class="check-option">
+        <input id="insert-blank-pages" type="checkbox">
+        <span><strong>Insert a blank page after each document</strong><small>Useful for keeping documents separated when printing double-sided.</small></span>
+      </label>
+      <label class="check-option">
+        <input id="add-contents-page" type="checkbox">
+        <span><strong>Add a contents page at the beginning</strong><small>Creates a front page listing the included PDF filenames in their final order.</small></span>
+      </label>
+    </details>
 
     <section class="panel output">
       <label for="output-name">Output filename</label>

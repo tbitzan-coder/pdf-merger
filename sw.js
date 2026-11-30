@@ -1,4 +1,4 @@
-const CACHE = "pdf-merger-v1";
+const CACHE = "pdf-merger-v2";
 const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 const PDF_ENGINE = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
 
