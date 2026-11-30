@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172033; background: #f3f5f8; }
+body { margin: 0; min-height: 100vh; }
+.shell { width: min(100% - 28px, 560px); margin: 0 auto; padding: 28px 0 36px; }
+header { display: flex; align-items: center; gap: 14px; margin: 4px 0 22px; }
+.mark { width: 52px; height: 52px; border-radius: 15px; background: #e44f54; color: white; display: grid; place-items: center; font-weight: 850; letter-spacing: -.7px; }
+h1 { margin: 0; font-size: 1.55rem; letter-spacing: -.5px; }
+.subtitle { margin: 3px 0 0; color: #667085; font-size: .9rem; }
+.privacy { display: flex; gap: 12px; align-items: flex-start; background: #eaf5ee; border: 1px solid #cfe7d7; border-radius: 15px; padding: 14px; margin-bottom: 16px; }
+.lock { color: #23834a; font-size: 1.2rem; line-height: 1; }
+.privacy strong { font-size: .92rem; }
+.privacy p { margin: 3px 0 0; font-size: .82rem; color: #476253; line-height: 1.4; }
+.panel { background: white; border: 1px solid #e5e8ee; border-radius: 18px; padding: 18px; margin: 14px 0; box-shadow: 0 4px 18px #17203308; }
+.section-head { display: flex; align-items: center; justify-content: space-between; }
+h2 { font-size: 1.05rem; margin: 0 0 14px; }
+#file-count { color: #667085; font-size: .82rem; margin-bottom: 14px; }
+#file-input { display: none; }
+.picker { border: 1.5px dashed #aab4c3; border-radius: 14px; min-height: 116px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; background: #fafbfc; cursor: pointer; }
+.picker:active { background: #f0f3f8; }
+.plus { color: #344b70; font-size: 1.6rem; line-height: 1.1; }
+.picker strong { font-size: .94rem; }
+.picker small, .hint { color: #758096; font-size: .78rem; }
+.file-list { list-style: none; padding: 0; margin: 12px 0 0; }
+.file-row { display: flex; align-items: center; gap: 9px; border-bottom: 1px solid #edf0f4; padding: 10px 0; min-width: 0; }
+.file-row:last-child { border-bottom: 0; }
+.pdf-icon { width: 34px; height: 38px; border-radius: 7px; display: grid; place-items: center; background: #fff0f0; color: #d94349; font-size: .65rem; font-weight: 850; flex: 0 0 auto; }
+.file-info { min-width: 0; flex: 1; }
+.file-name { overflow-wrap: anywhere; font-size: .86rem; font-weight: 600; }
+.file-size { color: #8992a2; font-size: .73rem; margin-top: 2px; }
+.actions { display: flex; gap: 4px; }
+.actions button { border: 1px solid #e1e5eb; background: white; color: #44516a; border-radius: 8px; width: 32px; height: 32px; font-size: 1rem; padding: 0; }
+.actions button:disabled { opacity: .3; }
+.remove { color: #b53c43 !important; }
+.empty { text-align: center; color: #8a93a3; padding: 18px 0 6px; font-size: .86rem; }
+.hint { margin: 12px 0 0; }
+.output label { display: block; font-size: .88rem; font-weight: 650; margin-bottom: 8px; }
+.filename { display: flex; align-items: center; border: 1px solid #dce1e8; border-radius: 11px; padding: 0 12px; }
+.filename input { min-width: 0; flex: 1; border: 0; outline: 0; padding: 12px 0; font: inherit; background: transparent; color: inherit; }
+.filename span { color: #7d8798; font-size: .9rem; }
+#merge-button { width: 100%; margin-top: 14px; padding: 14px; border: 0; border-radius: 12px; background: #263b5b; color: white; font: inherit; font-weight: 700; font-size: .95rem; }
+#merge-button:disabled { opacity: .4; }
+#merge-button:not(:disabled):active { transform: scale(.99); }
+#status { color: #6d7788; text-align: center; font-size: .8rem; min-height: 1.2em; margin: 11px 0 0; }
+footer { text-align: center; color: #8790a0; font-size: .74rem; line-height: 1.5; padding: 8px 18px; }
+@media (prefers-color-scheme: dark) {
+ :root { color-scheme: dark; color: #e9edf5; background: #101722; }
+ .panel { background: #192333; border-color: #29364a; }
+ .privacy { background: #172b22; border-color: #294d38; }
+ .privacy p { color: #b6d0bf; }
+ .picker { background: #151f2d; border-color: #53617a; }
+ .file-row { border-color: #2a3546; }
+ .actions button, .filename { background: #192333; border-color: #39465a; color: #e9edf5; }
+ .filename input { color: #e9edf5; }
+ .empty, .picker small, .hint, #status, footer, #file-count { color: #9aa6b8; }
+ .pdf-icon { background: #3a2228; color: #ff858a; }
+}
