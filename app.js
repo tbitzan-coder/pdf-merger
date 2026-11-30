@@ -9,6 +9,18 @@ const blankPagesOption = document.getElementById("insert-blank-pages");
 const contentsOption = document.getElementById("add-contents-page");
 const contentsHeadingField = document.getElementById("contents-heading-field");
 const contentsHeadingInput = document.getElementById("contents-heading");
+const contentsLanguage = document.getElementById("contents-language");
+
+const CONTENTS_LABELS = {
+  en: "Contents",
+  de: "Inhaltsverzeichnis",
+  fr: "Sommaire",
+  es: "Índice",
+  it: "Indice",
+  nl: "Inhoud",
+  pl: "Spis treści"
+};
+
 let files = [];
 let draggedFile = null;
 let activePointerId = null;
@@ -56,6 +68,7 @@ function render() {
     li.className = "file-row";
     li.dataset.index = String(index);
     li._file = file;
+
     const handle = document.createElement("button");
     handle.type = "button";
     handle.className = "drag-handle";
@@ -69,6 +82,7 @@ function render() {
       activePointerId = event.pointerId;
       li.classList.add("is-dragging");
     });
+
     const icon = document.createElement("div");
     icon.className = "pdf-icon";
     icon.textContent = "PDF";
@@ -81,6 +95,7 @@ function render() {
     size.className = "file-size";
     size.textContent = formatSize(file.size);
     info.append(name, size);
+
     const actions = document.createElement("div");
     actions.className = "actions";
     const up = document.createElement("button");
@@ -140,19 +155,8 @@ clearButton.addEventListener("click", () => {
   render();
 });
 
-function safePdfText(value) {
-  return String(value)
-    .replace(/[–—]/g, "-")
-    .replace(/[“”]/g, '"')
-    .replace(/[‘’]/g, "'")
-    .replace(/\u00a0/g, " ")
-    .split("")
-    .map(char => char.charCodeAt(0) <= 255 ? char : "?")
-    .join("");
-}
-
 function wrapText(text, font, fontSize, maxWidth) {
-  const words = safePdfText(text).split(/\s+/);
+  const words = String(text).replace(/\u00a0/g, " ").split(/\s+/);
   const lines = [];
   let line = "";
   for (const word of words) {
@@ -179,8 +183,8 @@ function wrapText(text, font, fontSize, maxWidth) {
   return lines;
 }
 
-function addContentsPages(document, documentFiles, fonts, headingText) {
-  const { helvetica, bold } = fonts;
+function addContentsPages(document, documentFiles, fonts, headingText, contentsLabel) {
+  const { regular, bold } = fonts;
   const pageWidth = 595.28;
   const pageHeight = 841.89;
   const margin = 58;
@@ -202,8 +206,8 @@ function addContentsPages(document, documentFiles, fonts, headingText) {
       });
     });
     const subtitleY = headingTop - headingLines.length * 26 - 1;
-    page.drawText("Contents", {
-      x: margin, y: subtitleY, size: 10, font: helvetica,
+    page.drawText(contentsLabel, {
+      x: margin, y: subtitleY, size: 10, font: regular,
       color: PDFLib.rgb(0.42, 0.47, 0.55)
     });
     const ruleY = subtitleY - 16;
@@ -218,7 +222,7 @@ function addContentsPages(document, documentFiles, fonts, headingText) {
   newPage(false);
   documentFiles.forEach((file, index) => {
     const displayName = file.name.replace(/\.pdf$/i, "");
-    const lines = wrapText(displayName, helvetica, fontSize, contentWidth - 36);
+    const lines = wrapText(displayName, regular, fontSize, contentWidth - 36);
     const required = Math.max(lineHeight, lines.length * lineHeight) + 10;
     if (y - required < 58) newPage(true);
     page.drawText(`${index + 1}.`, {
@@ -227,11 +231,29 @@ function addContentsPages(document, documentFiles, fonts, headingText) {
     lines.forEach((line, lineIndex) => {
       page.drawText(line, {
         x: margin + 30, y: y - lineIndex * lineHeight, size: fontSize,
-        font: helvetica, color: PDFLib.rgb(0.16, 0.19, 0.24)
+        font: regular, color: PDFLib.rgb(0.16, 0.19, 0.24)
       });
     });
     y -= required;
   });
+}
+
+async function loadContentsFonts(document) {
+  if (!window.fontkit) throw new Error("The font support library could not be loaded. Please reconnect and reload the app.");
+  document.registerFontkit(window.fontkit);
+  const [regularBytes, boldBytes] = await Promise.all([
+    fetch("./NotoSans-Regular.ttf").then(response => {
+      if (!response.ok) throw new Error("Could not load the regular font.");
+      return response.arrayBuffer();
+    }),
+    fetch("./NotoSans-Bold.ttf").then(response => {
+      if (!response.ok) throw new Error("Could not load the bold font.");
+      return response.arrayBuffer();
+    })
+  ]);
+  const regular = await document.embedFont(regularBytes, { subset: true });
+  const bold = await document.embedFont(boldBytes, { subset: true });
+  return { regular, bold };
 }
 
 mergeButton.addEventListener("click", async () => {
@@ -249,10 +271,10 @@ mergeButton.addEventListener("click", async () => {
 
     if (contentsOption.checked) {
       status.textContent = "Creating contents page…";
-      const helvetica = await merged.embedFont(PDFLib.StandardFonts.Helvetica);
-      const bold = await merged.embedFont(PDFLib.StandardFonts.HelveticaBold);
+      const fonts = await loadContentsFonts(merged);
       const customHeading = contentsHeadingInput.value.trim() || "Documents included";
-      addContentsPages(merged, orderedFiles, { helvetica, bold }, customHeading);
+      const label = CONTENTS_LABELS[contentsLanguage.value] || CONTENTS_LABELS.en;
+      addContentsPages(merged, orderedFiles, fonts, customHeading, label);
     }
 
     for (let i = 0; i < orderedFiles.length; i++) {
@@ -287,7 +309,9 @@ mergeButton.addEventListener("click", async () => {
     console.error(error);
     status.textContent = error && /encrypt/i.test(error.message)
       ? "One of the PDFs appears to be password-protected. Remove its protection first."
-      : "Could not merge the PDFs. One may be damaged or use unsupported encryption.";
+      : (error && error.message && /font|library|load/i.test(error.message)
+        ? error.message
+        : "Could not merge the PDFs. One may be damaged or use unsupported encryption.");
   } finally {
     mergeButton.disabled = files.length < 2;
     clearButton.disabled = files.length === 0;
