@@ -1,4 +1,4 @@
-const CACHE = "pdf-merger-v2";
+const CACHE = "pdf-merger-v3";
 const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 const PDF_ENGINE = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
 
@@ -9,13 +9,10 @@ self.addEventListener("install", event => {
     try {
       const response = await fetch(PDF_ENGINE, { mode: "cors" });
       if (response.ok) await cache.put(PDF_ENGINE, response);
-    } catch (_) {
-      // The app shell can still install; the PDF engine will be fetched on first online use.
-    }
+    } catch (_) {}
     await self.skipWaiting();
   })());
 });
-
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
@@ -23,7 +20,6 @@ self.addEventListener("activate", event => {
     await self.clients.claim();
   })());
 });
-
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET") return;

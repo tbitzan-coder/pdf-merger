@@ -18,12 +18,10 @@
       <div class="mark">PDF</div>
       <div><h1>PDF Merger</h1><p class="subtitle">Private. Simple. On your device.</p></div>
     </header>
-
     <section class="privacy">
       <span class="lock">●</span>
       <div><strong>Your files stay on this device</strong><p>PDFs are merged in your browser. Nothing is uploaded.</p></div>
     </section>
-
     <section class="panel">
       <div class="section-head">
         <h2>Your documents</h2>
@@ -39,7 +37,6 @@
         <li class="empty">No PDFs selected yet.</li>
       </ul>
     </section>
-
     <details class="panel options" open>
       <summary>Options</summary>
       <label class="check-option">
@@ -50,15 +47,18 @@
         <input id="add-contents-page" type="checkbox">
         <span><strong>Add a contents page at the beginning</strong><small>Creates a front page listing the included PDF filenames in their final order.</small></span>
       </label>
+      <div id="contents-heading-field" class="contents-heading-field" hidden>
+        <label for="contents-heading">Front page heading</label>
+        <input id="contents-heading" type="text" maxlength="100" placeholder="Documents included">
+        <small>Leave empty to use “Documents included”.</small>
+      </div>
     </details>
-
     <section class="panel output">
       <label for="output-name">Output filename</label>
       <div class="filename"><input id="output-name" type="text" value="merged-document" maxlength="80"><span>.pdf</span></div>
       <button id="merge-button" disabled>Merge PDFs</button>
       <p id="status" role="status" aria-live="polite">Add at least two PDF files to begin.</p>
     </section>
-
     <footer>Works offline after the first successful load. No account, ads or cloud storage.</footer>
   </main>
 </body>

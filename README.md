@@ -7,7 +7,7 @@ A small installable Android-friendly web app that merges PDF files in the browse
 - Select multiple PDF documents, remove individual files, or clear the complete selection.
 - Reorder documents using touch-friendly drag and drop or the arrow buttons.
 - Optionally insert a blank page after each source document.
-- Optionally generate a contents page at the beginning, listing filenames in merge order.
+- Optionally generate a contents page at the beginning, with a custom heading and clean filenames (without the `.pdf` extension).
 - Output is generated locally in the browser.
 
 ## Privacy and network behaviour

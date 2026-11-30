@@ -7,9 +7,15 @@ const status = document.getElementById("status");
 const outputName = document.getElementById("output-name");
 const blankPagesOption = document.getElementById("insert-blank-pages");
 const contentsOption = document.getElementById("add-contents-page");
+const contentsHeadingField = document.getElementById("contents-heading-field");
+const contentsHeadingInput = document.getElementById("contents-heading");
 let files = [];
 let draggedFile = null;
 let activePointerId = null;
+
+contentsOption.addEventListener("change", () => {
+  contentsHeadingField.hidden = !contentsOption.checked;
+});
 
 const formatSize = bytes => bytes < 1024 * 1024
   ? `${Math.max(1, Math.round(bytes / 1024))} KB`
@@ -24,9 +30,6 @@ function moveFileBefore(dragged, target, placeAfter = false) {
   if (from < to) to--;
   if (placeAfter) to++;
   files.splice(to, 0, dragged);
-
-  // Move the existing row instead of rebuilding the list during a touch drag.
-  // This keeps pointer tracking stable on mobile devices.
   const rows = Array.from(list.querySelectorAll(".file-row"));
   const draggedRow = rows.find(row => row._file === dragged);
   const targetRow = rows.find(row => row._file === target);
@@ -53,7 +56,6 @@ function render() {
     li.className = "file-row";
     li.dataset.index = String(index);
     li._file = file;
-
     const handle = document.createElement("button");
     handle.type = "button";
     handle.className = "drag-handle";
@@ -67,7 +69,6 @@ function render() {
       activePointerId = event.pointerId;
       li.classList.add("is-dragging");
     });
-
     const icon = document.createElement("div");
     icon.className = "pdf-icon";
     icon.textContent = "PDF";
@@ -80,7 +81,6 @@ function render() {
     size.className = "file-size";
     size.textContent = formatSize(file.size);
     info.append(name, size);
-
     const actions = document.createElement("div");
     actions.className = "actions";
     const up = document.createElement("button");
@@ -179,7 +179,7 @@ function wrapText(text, font, fontSize, maxWidth) {
   return lines;
 }
 
-function addContentsPages(document, documentFiles, fonts) {
+function addContentsPages(document, documentFiles, fonts, headingText) {
   const { helvetica, bold } = fonts;
   const pageWidth = 595.28;
   const pageHeight = 841.89;
@@ -187,29 +187,38 @@ function addContentsPages(document, documentFiles, fonts) {
   const contentWidth = pageWidth - margin * 2;
   const fontSize = 11;
   const lineHeight = 17;
-  const top = pageHeight - 78;
   let page;
   let y;
 
   const newPage = continuation => {
     page = document.addPage([pageWidth, pageHeight]);
-    page.drawText(continuation ? "Documents included (continued)" : "Documents included", {
-      x: margin, y: pageHeight - 68, size: 23, font: bold, color: PDFLib.rgb(0.10, 0.16, 0.25)
+    const heading = continuation ? `${headingText} (continued)` : headingText;
+    const headingLines = wrapText(heading, bold, 21, contentWidth);
+    const headingTop = pageHeight - 68;
+    headingLines.forEach((line, index) => {
+      page.drawText(line, {
+        x: margin, y: headingTop - index * 26, size: 21, font: bold,
+        color: PDFLib.rgb(0.10, 0.16, 0.25)
+      });
     });
-    page.drawText(continuation ? "Contents" : "Contents", {
-      x: margin, y: pageHeight - 91, size: 10, font: helvetica, color: PDFLib.rgb(0.42, 0.47, 0.55)
+    const subtitleY = headingTop - headingLines.length * 26 - 1;
+    page.drawText("Contents", {
+      x: margin, y: subtitleY, size: 10, font: helvetica,
+      color: PDFLib.rgb(0.42, 0.47, 0.55)
     });
+    const ruleY = subtitleY - 16;
     page.drawLine({
-      start: { x: margin, y: pageHeight - 108 },
-      end: { x: pageWidth - margin, y: pageHeight - 108 },
+      start: { x: margin, y: ruleY },
+      end: { x: pageWidth - margin, y: ruleY },
       thickness: 1, color: PDFLib.rgb(0.84, 0.87, 0.91)
     });
-    y = top - 48;
+    y = ruleY - 34;
   };
 
   newPage(false);
   documentFiles.forEach((file, index) => {
-    const lines = wrapText(file.name, helvetica, fontSize, contentWidth - 36);
+    const displayName = file.name.replace(/\.pdf$/i, "");
+    const lines = wrapText(displayName, helvetica, fontSize, contentWidth - 36);
     const required = Math.max(lineHeight, lines.length * lineHeight) + 10;
     if (y - required < 58) newPage(true);
     page.drawText(`${index + 1}.`, {
@@ -242,7 +251,8 @@ mergeButton.addEventListener("click", async () => {
       status.textContent = "Creating contents page…";
       const helvetica = await merged.embedFont(PDFLib.StandardFonts.Helvetica);
       const bold = await merged.embedFont(PDFLib.StandardFonts.HelveticaBold);
-      addContentsPages(merged, orderedFiles, { helvetica, bold });
+      const customHeading = contentsHeadingInput.value.trim() || "Documents included";
+      addContentsPages(merged, orderedFiles, { helvetica, bold }, customHeading);
     }
 
     for (let i = 0; i < orderedFiles.length; i++) {
@@ -253,7 +263,6 @@ mergeButton.addEventListener("click", async () => {
       const sourcePages = source.getPages();
       const pages = await merged.copyPages(source, source.getPageIndices());
       pages.forEach(page => merged.addPage(page));
-
       if (blankPagesOption.checked) {
         const lastPage = sourcePages[sourcePages.length - 1];
         const { width, height } = lastPage.getSize();

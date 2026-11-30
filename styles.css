@@ -75,3 +75,30 @@ footer { text-align: center; color: #8790a0; font-size: .74rem; line-height: 1.5
  .actions { gap: 3px; }
  .actions button { width: 29px; height: 31px; }
 }
+.contents-heading-field {
+  margin: 12px 0 0 30px;
+  padding: 12px;
+  border-left: 2px solid #dce3ed;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.contents-heading-field[hidden] { display: none; }
+.contents-heading-field label { font-size: .82rem; font-weight: 650; }
+.contents-heading-field input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dce1e8;
+  border-radius: 9px;
+  padding: 10px 11px;
+  font: inherit;
+  font-size: .88rem;
+  color: inherit;
+  background: transparent;
+}
+.contents-heading-field small { color: #758096; font-size: .74rem; }
+@media (prefers-color-scheme: dark) {
+  .contents-heading-field { border-color: #39465a; }
+  .contents-heading-field input { border-color: #39465a; }
+  .contents-heading-field small { color: #9aa6b8; }
+}
