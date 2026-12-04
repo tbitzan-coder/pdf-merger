@@ -1,11 +1,10 @@
-const CACHE = "pdf-merger-v4";
+const CACHE = "pdf-merger-v5";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg",
   "./NotoSans-Regular.ttf", "./NotoSans-Bold.ttf"
 ];
 const PDF_ENGINE = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
 const FONTKIT = "https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js";
-
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);

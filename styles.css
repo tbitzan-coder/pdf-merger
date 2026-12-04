@@ -57,10 +57,13 @@ footer { text-align: center; color: #8790a0; font-size: .74rem; line-height: 1.5
 .contents-heading-field { margin: 12px 0 0 30px; padding: 12px; border-left: 2px solid #dce3ed; display: flex; flex-direction: column; gap: 7px; }
 .contents-heading-field[hidden] { display: none; }
 .contents-heading-field label { font-size: .82rem; font-weight: 650; }
-.contents-heading-field input, .contents-heading-field select { width: 100%; min-width: 0; border: 1px solid #dce1e8; border-radius: 9px; padding: 10px 11px; font: inherit; font-size: .88rem; color: inherit; background: transparent; }
+.contents-heading-field input { width: 100%; min-width: 0; border: 1px solid #dce1e8; border-radius: 9px; padding: 10px 11px; font: inherit; font-size: .88rem; color: inherit; background: transparent; }
 .contents-heading-field small { color: #758096; font-size: .74rem; line-height: 1.4; }
-.language-label { margin-top: 5px; }
-.language-label span { margin-right: 5px; }
+footer { display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.footer-note { max-width: 390px; }
+.app-language-label { display: flex; align-items: center; gap: 6px; color: #667085; font-size: .78rem; font-weight: 650; }
+#app-language { width: min(100%, 230px); border: 1px solid #dce1e8; border-radius: 9px; padding: 9px 11px; font: inherit; font-size: .84rem; color: inherit; background: white; }
+.credit { margin-top: 3px; color: #98a0ad; font-size: .72rem; letter-spacing: .01em; }
 @media (prefers-color-scheme: dark) {
  :root { color-scheme: dark; color: #e9edf5; background: #101722; }
  .panel { background: #192333; border-color: #29364a; }
@@ -68,13 +71,15 @@ footer { text-align: center; color: #8790a0; font-size: .74rem; line-height: 1.5
  .privacy p { color: #b6d0bf; }
  .picker { background: #151f2d; border-color: #53617a; }
  .file-row { border-color: #2a3546; }
- .actions button, .filename, .contents-heading-field input, .contents-heading-field select { background: #192333; border-color: #39465a; color: #e9edf5; }
+ .actions button, .filename, .contents-heading-field input { background: #192333; border-color: #39465a; color: #e9edf5; }
  .filename input { color: #e9edf5; }
  .empty, .picker small, .hint, #status, footer, #file-count, .check-option small, .contents-heading-field small { color: #9aa6b8; }
  .pdf-icon { background: #3a2228; color: #ff858a; }
  .drag-handle { color: #aab5c5; }
  .text-button { color: #ff858a; }
  .contents-heading-field { border-color: #39465a; }
+ #app-language { background: #192333; border-color: #39465a; color: #e9edf5; }
+ .app-language-label { color: #9aa6b8; }
 }
 @media (max-width: 390px) {
  .panel { padding: 15px; }
